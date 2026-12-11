@@ -44,3 +44,28 @@ For an announcement, edit current-event.js. Provide a headline, details and an i
 - The external airfield link displayed the Ardmore Army Air Field and Ardmore Air Force Base memorial history when checked November 9, 2026: https://home.brightok.net/~gsimmons/
 
 The images and oak artwork belong to the museum project. This package grants no separate license to them.
+
+## Google Analytics launch setup
+
+GA4 property: 560861050 (Greater Southwest Historical Museum).
+Web stream: 16531427072 (GSHM website), measurement ID: G-6W8BS0Z6Q8.
+
+The shared template includes analytics.js and analytics.css on every page. The
+footer's Analytics privacy and preferences disclosure lets visitors allow or
+decline optional analytics. The Google tag is not loaded before acceptance.
+Advertising consent and Google signals remain disabled. URL queries and fragments
+are omitted from page locations and referrers. Page views, enhanced measurement,
+and click_call, click_email and click_directions events support launch reporting.
+
+Only gshm.org and www.gshm.org collect data. GitHub Pages, localhost, automated
+browsers, and browser Do Not Track / Global Privacy Control signals are excluded.
+Do not remove the hostname guard to test a preview. The analytics browser test
+serves local pages under a simulated production origin and intercepts collection
+requests so synthetic visits do not enter real reports:
+
+    node scripts/analytics-check.cjs
+
+At domain cutover, deploy these generated files to gshm.org, complete the existing
+indexing/domain launch checklist, then allow analytics in an ordinary browser and
+verify page_view and session_start in GA4 Realtime. The current GitHub preview
+cannot establish production data collection. No Clarity tag is included.

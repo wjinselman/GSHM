@@ -1,0 +1,5 @@
+.analytics-privacy{margin-top:1.5rem;border-top:1px solid currentColor;padding-top:1rem;font-size:.9rem;max-width:70ch}
+.analytics-privacy summary{cursor:pointer;min-height:44px;display:list-item}
+.analytics-privacy p{line-height:1.6}
+.analytics-privacy button{font:inherit;min-height:44px;padding:.5rem 1rem;margin:.25rem .5rem .25rem 0;border:1px solid currentColor;border-radius:4px;background:transparent;color:inherit;cursor:pointer}
+.analytics-privacy button:focus-visible,.analytics-privacy summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
