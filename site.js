@@ -55,24 +55,30 @@ document.querySelectorAll('.museum-slideshow').forEach(carousel => {
  if(slides.length<2)return;
  const toggle=carousel.querySelector('.slide-toggle'),count=carousel.querySelector('.slide-count'),status=carousel.querySelector('.slide-status');
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- let index=0,userPaused=motion.matches,hovered=false,visible=false,timer;
+ let index=0,userPaused=motion.matches,hovered=false,visible=false,timer=null,lastPointer='';
  const interval=Math.max(6000,Number(carousel.dataset.interval)||8000);
- function schedule(){clearTimeout(timer);if(!userPaused&&!hovered&&visible&&!document.hidden)timer=setTimeout(()=>{show(index+1,false);schedule();},interval);}
+ function schedule(restart=false){const canPlay=!userPaused&&!hovered&&visible&&!document.hidden;if(!canPlay||restart){clearTimeout(timer);timer=null;}if(canPlay&&timer===null)timer=setTimeout(()=>{timer=null;show(index+1,false);schedule();},interval);}
+ function checkVisible(){const rect=carousel.getBoundingClientRect();visible=rect.bottom>0&&rect.top<(window.innerHeight||document.documentElement.clientHeight);schedule();}
  function label(){toggle.textContent=userPaused?'Play slideshow':'Pause slideshow';toggle.dataset.paused=String(userPaused);toggle.dataset.mobileLabel=userPaused?'Play':'Pause';toggle.setAttribute('aria-label',toggle.textContent);}
  function show(next,announce=true){index=(next+slides.length)%slides.length;slides.forEach((slide,i)=>{slide.hidden=i!==index;slide.setAttribute('aria-hidden',String(i!==index));});count.textContent=(index+1)+' / '+slides.length;if(announce)status.textContent='Photo '+(index+1)+' of '+slides.length+': '+slides[index].querySelector('h3').textContent;}
- function manual(step){userPaused=true;show(index+step);label();schedule();}
+ function manual(step,keepPlaying=false){if(!keepPlaying)userPaused=true;show(index+step);label();schedule(true);}
  controls.hidden=false;show(0,false);label();
- toggle.addEventListener('click',()=>{userPaused=!userPaused;label();schedule();});
- carousel.querySelector('.slide-previous').addEventListener('click',()=>manual(-1));
- carousel.querySelector('.slide-next').addEventListener('click',()=>manual(1));
- carousel.addEventListener('mouseenter',()=>{hovered=matchMedia('(hover: hover)').matches;schedule();});
- carousel.addEventListener('mouseleave',()=>{hovered=false;schedule();});
- carousel.addEventListener('focusin',e=>{if(e.target!==toggle){userPaused=true;label();schedule();}});
- carousel.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();manual(e.key==='ArrowLeft'?-1:1);}});
- document.addEventListener('visibilitychange',schedule);
+ toggle.addEventListener('click',()=>{userPaused=!userPaused;label();checkVisible();schedule(true);});
+ carousel.querySelector('.slide-previous').addEventListener('click',e=>manual(-1,e.detail>0&&(lastPointer==='touch'||lastPointer==='pen')));
+ carousel.querySelector('.slide-next').addEventListener('click',e=>manual(1,e.detail>0&&(lastPointer==='touch'||lastPointer==='pen')));
+ // Only genuine mouse pointers pause on hover; touch can synthesize mouse events.
+ carousel.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=true;schedule();}});
+ carousel.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovered=false;schedule();}});
+ carousel.addEventListener('pointerdown',e=>{lastPointer=e.pointerType;if(lastPointer!=='mouse'){hovered=false;schedule();}});
+ carousel.addEventListener('focusin',e=>{if(e.target!==toggle&&e.target.matches(':focus-visible')&&lastPointer!=='touch'&&lastPointer!=='pen'){userPaused=true;label();schedule();}});
+ carousel.addEventListener('keydown',e=>{lastPointer='';if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();manual(e.key==='ArrowLeft'?-1:1);}});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkVisible();else schedule();});
+ window.addEventListener('pageshow',checkVisible);
+ window.addEventListener('scroll',checkVisible,{passive:true});
+ window.addEventListener('resize',checkVisible,{passive:true});
  motion.addEventListener('change',()=>{if(motion.matches){userPaused=true;label();schedule();}});
- if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule();},{threshold:.3}).observe(carousel);
- else{visible=true;schedule();}
+ if('IntersectionObserver' in window)new IntersectionObserver(checkVisible,{threshold:0}).observe(carousel);
+ checkVisible();
 });
 
 
