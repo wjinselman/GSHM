@@ -1,8 +1,26 @@
 # GSHM launch package
 
-Museum launch approval has been received by email. Domain and hosting access are
-the remaining external dependency. Do not overwrite the live site until the
-backup, hosting checks and scheduled cutover are ready.
+Launched December 11, 2026 on the existing Network Solutions hosting. The live
+site is served from `/gshm-launch-20261211/`. The original `/public_html/` and
+`/public_html.zip` were retained, and the complete backup and DNS export were
+also downloaded locally. Do not remove them during launch follow-up.
+
+The hosting pointer API reported an internal server error even though the server
+applied the new directory. Verify actual live responses before trusting its
+displayed pointer. The archive extractor skipped the hidden `.htaccess`; upload
+that file separately and test the redirects after any future extraction.
+
+All 104 live acceptance checks passed, including 54 redirect/retirement rules
+and byte-for-byte verification of all 17 legacy PDFs. GA4 Realtime received
+page_view, session_start and first_visit. Search Console domain ownership was
+verified and the sitemap succeeded with 14 discovered pages.
+
+The broken www CNAME was changed from kmhjnd3.sitelockcdn.net to gshm.org.
+Both authoritative nameservers show the new value; recursive caches may retain
+the previous value until their one-hour TTL expires. The www origin certificate
+and redirect were verified against the current host. Mail records were preserved.
+Hosting cache settings were restored to HTML one hour and CSS/scripts/images
+four hours after a temporary refresh.
 
 ## Build and deploy
 
@@ -24,7 +42,7 @@ backup, hosting checks and scheduled cutover are ready.
    Preserve path and query strings. Do not use masked domain forwarding.
 
 The PDF cache (`pdf/`) and generated package are excluded from Git. A fresh
-checkout downloads the five originals from their existing public addresses and
+checkout downloads all 17 originals from their existing public addresses and
 verifies recorded checksums before building; a cached checkout can build offline.
 Keep the full deployment archive and old-site backup so these documents remain
 recoverable even if the live host is unavailable. A changed or missing PDF stops
@@ -43,7 +61,7 @@ and Search Console's indexed/linked URLs once access is available and extend
   there is no approved replacement roster. No blanket homepage redirect is used.
 - Both slash/no-slash and directory index variants are covered. `/index.html`
   and `/index.php` redirect to `/` without redirecting internal DirectoryIndex.
-- The five linked `/pdf/` documents are retained byte-for-byte at their original
+- All 17 existing `/pdf/` documents are retained byte-for-byte at their original
   addresses. `preserved-documents.json` records their SHA-256 checksums. Existing
   downloads under `/documents/` are also included. Retaining old public PDFs is
   for link continuity; it does not certify their rates/policies as newly updated.
@@ -56,8 +74,7 @@ DNS verification TXT records and any HTML verification file before replacing the
 site. Do not replace email, SPF, DKIM, DMARC or unrelated DNS records.
 
 If needed, add the **Domain property `gshm.org`** in Google Search Console and add
-its exact generated TXT verification record through the domain provider. The
-record cannot be finalized until that account is accessible. A same-domain
+its exact generated TXT verification record through the domain provider. The domain property was verified at launch. Keep its verification TXT record. A same-domain
 website replacement does **not** need Search Console's Change of Address tool.
 
 After deployment:
@@ -90,7 +107,7 @@ prove the actual hosting server accepts the configuration. Verify on that server
   query-string requests. `/collections/` reaches Explore.
 - `/board/` returns 410, and a made-up nested path returns 404, with functioning
   error-page links/assets. Missing pages must not return a false 200.
-- All five `/pdf/` URLs still return their original documents.
+- All 17 `/pdf/` URLs still return their original documents.
 - Mobile navigation, images, contact/directions links and downloads work.
 - Accept analytics in a normal browser and confirm page_view/session_start in
   property 560861050, measurement ID G-6W8BS0Z6Q8. GitHub preview stays excluded.

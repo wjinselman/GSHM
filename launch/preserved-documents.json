@@ -1,21 +1,87 @@
 [
   {
+    "url": "https://gshm.org/pdf/quilt_festival_flyer.pdf",
+    "path": "pdf/quilt_festival_flyer.pdf",
+    "bytes": 583322,
+    "sha256": "e54446fa5535700b8eeb55675f19e6ef721360ebde1946ef3f30fb30fe4b98ea"
+  },
+  {
+    "url": "https://gshm.org/pdf/volunteer_application.pdf",
+    "path": "pdf/volunteer_application.pdf",
+    "bytes": 362813,
+    "sha256": "585998e86db664fb02cde4a7c89a7cf12b6a6abf9771051637e4d5237c673bdc"
+  },
+  {
+    "url": "https://gshm.org/pdf/quilt_postcard.pdf",
+    "path": "pdf/quilt_postcard.pdf",
+    "bytes": 98820,
+    "sha256": "6ffe32f6c7c9cd58d5c0e8fde1239058dc3ad876326c6923c9ac4b5eac93193a"
+  },
+  {
+    "url": "https://gshm.org/pdf/santa_sponsor.pdf",
+    "path": "pdf/santa_sponsor.pdf",
+    "bytes": 128164,
+    "sha256": "077e144cb8b6c3e0d4dac2fa3c38e92638b5a6d7b33d36547736347ff5a766b3"
+  },
+  {
+    "url": "https://gshm.org/pdf/BBQ_rules.pdf",
+    "path": "pdf/BBQ_rules.pdf",
+    "bytes": 51413,
+    "sha256": "5ae1d021a470aa0ce0997bc12eff8c7c20fccf7d3fdfd417da13824a030152e6"
+  },
+  {
+    "url": "https://gshm.org/pdf/santa_reservation.pdf",
+    "path": "pdf/santa_reservation.pdf",
+    "bytes": 49156,
+    "sha256": "327850e9f1a33ea2e6bae9951a685332566aee3a98b8ce71adabad8318d6241c"
+  },
+  {
+    "url": "https://gshm.org/pdf/quilt_appraiser.pdf",
+    "path": "pdf/quilt_appraiser.pdf",
+    "bytes": 171940,
+    "sha256": "739aaad349682eee91d8e17b8593f8242daf6f19543131f8fd53bca0c7065019"
+  },
+  {
+    "url": "https://gshm.org/pdf/BBQ_sponsorship.pdf",
+    "path": "pdf/BBQ_sponsorship.pdf",
+    "bytes": 620692,
+    "sha256": "a1784598f0d3b5aa8d615ada2e4281c65e6345e1c2cc57c719505eb2de57c437"
+  },
+  {
+    "url": "https://gshm.org/pdf/collections_mgt_policy.pdf",
+    "path": "pdf/collections_mgt_policy.pdf",
+    "bytes": 692276,
+    "sha256": "ac4b0fa00d2dc79343cb07402dcb4f2413ed4c55548becd72d1b4592c2106d1f"
+  },
+  {
+    "url": "https://gshm.org/pdf/BBQ_entryform.pdf",
+    "path": "pdf/BBQ_entryform.pdf",
+    "bytes": 561029,
+    "sha256": "f835525a782fd9e71983d3fe35232381f8b14cb0a53238f68293ebefb57019ce"
+  },
+  {
+    "url": "https://gshm.org/pdf/reproduction_policy.pdf",
+    "path": "pdf/reproduction_policy.pdf",
+    "bytes": 462409,
+    "sha256": "20102d838d5fc8030d02251b8e524896ca04359f7435b4fa7f416518bc933a1e"
+  },
+  {
     "url": "https://gshm.org/pdf/rental-brochure.pdf",
     "path": "pdf/rental-brochure.pdf",
     "bytes": 701955,
     "sha256": "f743784da61f59837b2a0d63f3d72d9c7a9291ae3d8927c881bbefb6085e46d1"
   },
   {
-    "url": "https://gshm.org/pdf/rental-guidelines.pdf",
-    "path": "pdf/rental-guidelines.pdf",
-    "bytes": 273080,
-    "sha256": "5c8a7ed40371afec625fc74774f7dfc5de16f0f602ea1f82fdba0ba2f8fd50c8"
-  },
-  {
     "url": "https://gshm.org/pdf/membership-form.pdf",
     "path": "pdf/membership-form.pdf",
     "bytes": 128392,
     "sha256": "1761808306fa3092b06cc8cab4fbf0f60efcca84f0b97d5b389f1c27936e049b"
+  },
+  {
+    "url": "https://gshm.org/pdf/rental-guidelines.pdf",
+    "path": "pdf/rental-guidelines.pdf",
+    "bytes": 273080,
+    "sha256": "5c8a7ed40371afec625fc74774f7dfc5de16f0f602ea1f82fdba0ba2f8fd50c8"
   },
   {
     "url": "https://gshm.org/pdf/collections-mgt-policy.pdf",
@@ -28,5 +94,11 @@
     "path": "pdf/reproduction-policy.pdf",
     "bytes": 462409,
     "sha256": "20102d838d5fc8030d02251b8e524896ca04359f7435b4fa7f416518bc933a1e"
+  },
+  {
+    "url": "https://gshm.org/pdf/volunteer-application.pdf",
+    "path": "pdf/volunteer-application.pdf",
+    "bytes": 362813,
+    "sha256": "585998e86db664fb02cde4a7c89a7cf12b6a6abf9771051637e4d5237c673bdc"
   }
 ]

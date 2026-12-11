@@ -6,7 +6,7 @@ const docs=JSON.parse(fs.readFileSync(path.join(root,'launch/preserved-documents
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 (async()=>{
  for(const doc of docs){
-  if(!/^pdf\/[a-z-]+\.pdf$/.test(doc.path)||doc.url!=='https://gshm.org/'+doc.path)throw Error('Invalid legacy document path');
+  if(!/^pdf\/[A-Za-z0-9_-]+\.pdf$/.test(doc.path)||doc.url!=='https://gshm.org/'+doc.path)throw Error('Invalid legacy document path');
   const target=path.join(root,doc.path);
   if(fs.existsSync(target)&&hash(fs.readFileSync(target))===doc.sha256)continue;
   const response=await fetch(doc.url,{signal:AbortSignal.timeout(30000)});
@@ -15,5 +15,5 @@ const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
   if(hash(bytes)!==doc.sha256)throw Error(doc.path+' has changed. Restore the audited copy from the launch backup or review the changed document before updating its manifest.');
   fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,bytes);
  }
- console.log('All five original museum PDFs cached and checksum-verified.');
+ console.log(`All ${docs.length} original museum PDFs cached and checksum-verified.`);
 })().catch(e=>{console.error(e.message);process.exitCode=1;});
