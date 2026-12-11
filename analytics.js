@@ -10,6 +10,26 @@
   let started = false;
   const panel = document.getElementById('analytics-privacy');
   const status = document.getElementById('analytics-status');
+  const controls = document.createElement('div');
+  controls.className = 'analytics-consent';
+  panel.before(controls);
+  const label = document.createElement('span');
+  label.className = 'analytics-label';
+  label.textContent = 'Optional analytics';
+  controls.append(label);
+  const buttons = [...panel.querySelectorAll('[data-analytics-choice]')];
+  buttons.forEach(button => {
+    button.setAttribute('aria-label', button.textContent);
+    button.textContent = button.dataset.analyticsChoice === 'accepted' ? 'Allow' : 'Decline';
+    controls.append(button);
+  });
+  controls.append(panel);
+  function compact() {
+    const settled = ['accepted', 'declined'].includes(choice);
+    controls.classList.toggle('analytics-settled', settled && !panel.open);
+    panel.querySelector('summary').textContent = settled && !panel.open ? 'Privacy preferences' : 'Privacy details';
+  }
+  panel.addEventListener('toggle', compact);
   const consent = value => ({analytics_storage:value, ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
   function start() {
     if (blocked || choice !== 'accepted' || started) return;
@@ -49,7 +69,7 @@
   function render() {
     status.textContent = !production ? 'Analytics is off on this preview.' : blocked ? 'Analytics is off because of your browser privacy or automation settings.' : choice === 'accepted' ? 'Analytics is allowed. You can change your choice here.' : choice === 'declined' ? 'Analytics is off.' : 'Optional analytics is off until you choose Allow analytics.';
   }
-  panel.querySelectorAll('[data-analytics-choice]').forEach(button => {
+  buttons.forEach(button => {
     button.addEventListener('click', () => {
       choice = button.dataset.analyticsChoice;
       let saved = false;
@@ -66,10 +86,14 @@
       }
       render();
       if (!saved) status.textContent += ' Your browser could not save this choice; it applies to this page only.';
+      panel.open = !saved;
+      compact();
+      if (saved) panel.querySelector('summary').focus();
     });
   });
   if (blocked || choice !== 'accepted') clearCookies();
-  panel.open = production && !blocked && !['accepted', 'declined'].includes(choice);
+  panel.open = false;
+  compact();
   render();
   start();
   document.addEventListener('click', event => {

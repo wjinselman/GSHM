@@ -3,3 +3,12 @@
 .analytics-privacy p{line-height:1.6}
 .analytics-privacy button{font:inherit;min-height:44px;padding:.5rem 1rem;margin:.25rem .5rem .25rem 0;border:1px solid currentColor;border-radius:4px;background:transparent;color:inherit;cursor:pointer}
 .analytics-privacy button:focus-visible,.analytics-privacy summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.analytics-consent{display:flex;align-items:center;flex-wrap:wrap;gap:0 .85rem;margin-top:1rem;font-size:.85rem}
+.analytics-consent .analytics-privacy{margin:0;padding:0;border:0;max-width:70ch;font-size:inherit}
+.analytics-consent .analytics-privacy summary{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:3px;list-style:none}
+.analytics-consent .analytics-privacy summary::-webkit-details-marker{display:none}
+.analytics-consent .analytics-privacy[open]{flex-basis:100%}
+.analytics-consent .analytics-privacy p{margin:.5rem 0}
+.analytics-consent>button{font:inherit;min-height:44px;padding:.25rem 0;border:0;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.analytics-consent>button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.analytics-settled>.analytics-label,.analytics-settled>button{display:none}
