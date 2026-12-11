@@ -9,7 +9,9 @@
     "test": "node scripts/check.cjs && node scripts/seasonal-check.cjs",
     "test:browser": "node scripts/browser-check.cjs",
     "test:seasons": "node scripts/seasonal-browser-check.cjs",
-    "test:analytics": "node scripts/analytics-check.cjs"
+    "test:analytics": "node scripts/analytics-check.cjs",
+    "build:production": "node scripts/preserve-documents.cjs && node build.cjs --production",
+    "test:launch": "node scripts/launch-check.cjs"
   },
   "engines": {
     "node": ">=22"

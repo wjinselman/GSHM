@@ -2,6 +2,13 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = __dirname;
+const production = process.argv.includes('--production');
+const output = production ? path.join(root,'dist') : root;
+if(production && fs.existsSync(output)){
+ if(path.dirname(output)!==root || path.basename(output)!=='dist')throw Error('Unsafe production output path');
+ fs.rmSync(output,{recursive:true});
+}
+fs.mkdirSync(output,{recursive:true});
 const crypto = require('node:crypto');
 // Changed seasonal files receive new URLs so browsers cannot reuse an old theme.
 const versionedAsset = file => file+'?v='+crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file),'utf8').replace(/\r\n/g,'\n')).digest('hex').slice(0,12);
@@ -54,15 +61,15 @@ function footer(){return '<section class="closing"><div><p class="eyebrow">Your 
 function metadata(label,current) {
  const page=d.pages.find(p=>p.id===current);
  const title=(current==='home'?'':label+' | ')+d.name+' | '+city+', '+stateName;
- const description=page?.intro||(current==='home'?'Explore South Central Oklahoma history at the historic armory in '+city+'. Find visitor information, exhibits and free admission.':'Read the latest event announcement from '+d.name+'.');
- const site=new URL(d.siteUrl);
- const location=new URL(current==='home'?'./':(page?.id||'event')+'.html',site).href;
+ const description=current==='not-found'?'This museum page is unavailable. Find visitor information and explore the Greater Southwest Historical Museum.':page?.intro||(current==='home'?'Explore South Central Oklahoma history at the historic armory in '+city+'. Find visitor information, exhibits and free admission.':'Read the latest event announcement from '+d.name+'.');
+ const site=new URL(production ? 'https://gshm.org/' : d.siteUrl);
+ const location=new URL(current==='home'?'./':(page?.id||(current==='not-found'?'404':'event'))+'.html',site).href;
  const image=new URL(page?.headingPhoto||d.hero.src,site).href;
  const schema={'@context':'https://schema.org','@type':'Museum','@id':site.href+'#museum',name:d.name,url:site.href,telephone:phoneLink.slice(4),email:generalEmail,image:new URL(d.hero.src,site).href,address:{'@type':'PostalAddress',streetAddress:street,addressLocality:city,addressRegion:state,postalCode:zip,addressCountry:country},openingHoursSpecification:{'@type':'OpeningHoursSpecification',dayOfWeek:dayNames.map(v=>'https://schema.org/'+v),opens:d.openingHours.opens,closes:d.openingHours.closes}};
  const og={title,description,type:'website',site_name:d.name,url:location,image};
- return '<title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><link rel="icon" href="assets/oak-tree.svg" type="image/svg+xml">'+Object.entries(og).map(([key,value])=>'<meta property="og:'+key+'" content="'+esc(value)+'">').join('')+(current==='home'?'<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>':'');
+ return (current && current!=='not-found'?'<link rel="canonical" href="'+esc(location)+'">':'')+'<title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><link rel="icon" href="assets/oak-tree.svg" type="image/svg+xml">'+Object.entries(og).map(([key,value])=>'<meta property="og:'+key+'" content="'+esc(value)+'">').join('')+(current==='home'?'<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script>':'');
 }
-function shell(title,body,current='',theme='heritage'){return '<!doctype html><html lang="en" data-theme="'+theme+'"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src \'self\'; img-src \'self\' data:; style-src \'self\'; script-src \'self\' https://www.googletagmanager.com; connect-src \'self\' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src \'none\'; base-uri \'none\'; form-action \'none\'">'+metadata(title,current)+''+(current==='home'?'<link rel="preload" as="image" fetchpriority="high" href="'+url(d.hero.src)+'"'+responsivePhoto(d.hero.src,'100vw','image')+'>':'')+'<link rel="stylesheet" href="'+versionedAsset('styles.css')+'"><link rel="stylesheet" href="'+versionedAsset('appearance.css')+'"><link rel="stylesheet" href="'+versionedAsset('mobile.css')+'" media="screen and (max-width:800px)"><link rel="stylesheet" href="' +versionedAsset('seasonal.css')+'"><script defer src="current-event.js"></script><script defer src="'+versionedAsset('event.js')+'"></script><script defer src="'+versionedAsset('site.js')+'"></script><script defer src="'+versionedAsset('seasonal.js')+'"></script>'+(current==='home' && theme==='heritage'?'<link rel="stylesheet" href="'+versionedAsset('community-cabin.css')+'"><link rel="stylesheet" href="'+versionedAsset('desktop-slideshow.css')+'" media="screen and (min-width:801px)">':'')+''+(current==='visit'?'<link rel="stylesheet" href="'+versionedAsset('visit-sign.css')+'">':'')+(d.pages.some(p=>p.id===current && p.desktopHeadingPhoto)?'<link rel="stylesheet" href="'+versionedAsset('exhibit-headers.css')+'" media="screen and (min-width:801px)">':'')+'<link rel="stylesheet" href="'+versionedAsset('analytics.css')+'"><script defer src="'+versionedAsset('analytics.js')+'"></script></head><body>'+header(current)+body+footer()+'<dialog id="photo-dialog" aria-label="Expanded museum photograph"><button type="button" class="photo-close" autofocus>Close photo ✕</button><img alt=""><p></p></dialog></body></html>';}
+function shell(title,body,current='',theme='heritage'){return '<!doctype html><html lang="en" data-theme="'+theme+'"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="'+(production && current && current!=='not-found'?'index,follow':'noindex,follow')+'"><meta http-equiv="Content-Security-Policy" content="default-src \'self\'; img-src \'self\' data:; style-src \'self\'; script-src \'self\' https://www.googletagmanager.com; connect-src \'self\' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com; object-src \'none\'; base-uri \'none\'; form-action \'none\'">'+metadata(title,current)+''+(current==='home'?'<link rel="preload" as="image" fetchpriority="high" href="'+url(d.hero.src)+'"'+responsivePhoto(d.hero.src,'100vw','image')+'>':'')+'<link rel="stylesheet" href="'+versionedAsset('styles.css')+'"><link rel="stylesheet" href="'+versionedAsset('appearance.css')+'"><link rel="stylesheet" href="'+versionedAsset('mobile.css')+'" media="screen and (max-width:800px)"><link rel="stylesheet" href="' +versionedAsset('seasonal.css')+'"><script defer src="current-event.js"></script><script defer src="'+versionedAsset('event.js')+'"></script><script defer src="'+versionedAsset('site.js')+'"></script><script defer src="'+versionedAsset('seasonal.js')+'"></script>'+(current==='home' && theme==='heritage'?'<link rel="stylesheet" href="'+versionedAsset('community-cabin.css')+'"><link rel="stylesheet" href="'+versionedAsset('desktop-slideshow.css')+'" media="screen and (min-width:801px)">':'')+''+(current==='visit'?'<link rel="stylesheet" href="'+versionedAsset('visit-sign.css')+'">':'')+(d.pages.some(p=>p.id===current && p.desktopHeadingPhoto)?'<link rel="stylesheet" href="'+versionedAsset('exhibit-headers.css')+'" media="screen and (min-width:801px)">':'')+'<link rel="stylesheet" href="'+versionedAsset('analytics.css')+'"><script defer src="'+versionedAsset('analytics.js')+'"></script></head><body>'+header(current)+body+footer()+'<dialog id="photo-dialog" aria-label="Expanded museum photograph"><button type="button" class="photo-close" autofocus>Close photo ✕</button><img alt=""><p></p></dialog></body></html>';}
 const cards = d.home.cards;
 // Use smaller copies of the same photograph where available.
 function responsivePhoto(src, sizes, prefix = '') {
@@ -110,11 +117,11 @@ return v?'--'+k+':'+v+';':'';
 }).join('');
 const map=appearance.mapImage;url(map);
 const opacity=Math.min(.3,Math.max(.08,Number(appearance.mapOpacity)||.22));
-fs.writeFileSync(path.join(root,'appearance.css'),':root[data-theme="heritage"]{'+colors+'}\n:root{--map-image:url('+JSON.stringify(map)+');--map-opacity:'+opacity+'}');
+fs.writeFileSync(path.join(output,'appearance.css'),':root[data-theme="heritage"]{'+colors+'}\n:root{--map-image:url('+JSON.stringify(map)+');--map-opacity:'+opacity+'}');
 
 if (appearance.mobileMapImage) {
  const smallMap = url(appearance.mobileMapImage);
- fs.appendFileSync(path.join(root,'appearance.css'),'\n@media (max-width:800px){:root{--map-image:url('+JSON.stringify(smallMap)+')}}\n');
+ fs.appendFileSync(path.join(output,'appearance.css'),'\n@media (max-width:800px){:root{--map-image:url('+JSON.stringify(smallMap)+')}}\n');
 }
 
 // Use higher-resolution map lettering when supported, with the original WebP fallback.
@@ -122,13 +129,20 @@ if (appearance.detailMap) {
  const sources = (detail, fallback) => 'image-set(url('+JSON.stringify(url(detail))+') type("image/avif"),url('+JSON.stringify(url(fallback))+') type("image/webp"))';
  const desktop=sources(appearance.detailMap.desktop,map);
  const mobile=sources(appearance.detailMap.mobile,appearance.mobileMapImage||map);
- fs.appendFileSync(path.join(root,'appearance.css'),'\n@supports (background-image:image-set(url("a") type("image/avif"))){:root{--map-image:'+desktop+'}@media(max-width:800px){:root{--map-image:'+mobile+'}}}\n');
+ fs.appendFileSync(path.join(output,'appearance.css'),'\n@supports (background-image:image-set(url("a") type("image/avif"))){:root{--map-image:'+desktop+'}@media(max-width:800px){:root{--map-image:'+mobile+'}}}\n');
 }
 
 // Per-page photographic framing, maintained with the page content.
-fs.appendFileSync(path.join(root,"appearance.css"),d.pages.filter(p=>p.headingPhoto).map(p=>{if(!/^[a-z-]+$/.test(p.id)||!/^([a-z]+|[0-9]+%)( ([a-z]+|[0-9]+%))?$/.test(p.headingPhotoPosition)||!["contain","cover"].includes(p.headingPhotoFit))throw Error("Invalid header framing");return `.page-heading-photo[data-page="${p.id}"] .heading-photo{object-fit:${p.headingPhotoFit};object-position:${p.headingPhotoPosition}}`;}).join("\n"));
+fs.appendFileSync(path.join(output,"appearance.css"),d.pages.filter(p=>p.headingPhoto).map(p=>{if(!/^[a-z-]+$/.test(p.id)||!/^([a-z]+|[0-9]+%)( ([a-z]+|[0-9]+%))?$/.test(p.headingPhotoPosition)||!["contain","cover"].includes(p.headingPhotoFit))throw Error("Invalid header framing");return `.page-heading-photo[data-page="${p.id}"] .heading-photo{object-fit:${p.headingPhotoFit};object-position:${p.headingPhotoPosition}}`;}).join("\n"));
 
-fs.writeFileSync(path.join(root,'index.html'),home());
-d.pages.forEach(p=>fs.writeFileSync(path.join(root,p.id+'.html'),page(p)));
-fs.writeFileSync(path.join(root,'event.html'),shell('Museum update','<main id="main" class="section event-page"><article id="museum-event"><a href="index.html">Museum home</a><h1>Museum update</h1><p class="event-empty">There is no current announcement.</p><div class="event-details"></div></article></main>'));
+fs.writeFileSync(path.join(output,'index.html'),home());
+d.pages.forEach(p=>fs.writeFileSync(path.join(output,p.id+'.html'),page(p)));
+fs.writeFileSync(path.join(output,'event.html'),shell('Museum update','<main id="main" class="section event-page"><article id="museum-event"><a href="index.html">Museum home</a><h1>Museum update</h1><p class="event-empty">There is no current announcement.</p><div class="event-details"></div></article></main>'));
 console.log('Built '+(d.pages.length+2)+' HTML pages.');
+
+if(production){
+ fs.writeFileSync(path.join(output,'404.html'),shell('Page unavailable','<main id="main" class="section"><h1>That page is unavailable</h1><p>It may have moved or been retired. Find current museum information below.</p><p><a href="/">Museum home</a> · <a href="/visit.html">Plan your visit</a> · <a href="/contact.html">Contact the museum</a></p></main>','not-found').replace(/(href|src)="(?!https?:|mailto:|tel:|\/|#)/g,'$1="/'));
+ require('./scripts/launch-files.cjs')({root,output,pages:['index.html',...d.pages.map(p=>p.id+'.html')]});
+}else{
+ fs.writeFileSync(path.join(output,'robots.txt'),'User-agent: *\nDisallow:\n# Preview pages carry noindex; crawling remains allowed to read it.\n');
+}

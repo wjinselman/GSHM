@@ -11,3 +11,6 @@ private/
 GSHM-Developer/
 *TEST*.json
 *-preview.png
+
+dist/
+pdf/

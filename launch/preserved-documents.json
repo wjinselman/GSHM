@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://gshm.org/pdf/rental-brochure.pdf",
+    "path": "pdf/rental-brochure.pdf",
+    "bytes": 701955,
+    "sha256": "f743784da61f59837b2a0d63f3d72d9c7a9291ae3d8927c881bbefb6085e46d1"
+  },
+  {
+    "url": "https://gshm.org/pdf/rental-guidelines.pdf",
+    "path": "pdf/rental-guidelines.pdf",
+    "bytes": 273080,
+    "sha256": "5c8a7ed40371afec625fc74774f7dfc5de16f0f602ea1f82fdba0ba2f8fd50c8"
+  },
+  {
+    "url": "https://gshm.org/pdf/membership-form.pdf",
+    "path": "pdf/membership-form.pdf",
+    "bytes": 128392,
+    "sha256": "1761808306fa3092b06cc8cab4fbf0f60efcca84f0b97d5b389f1c27936e049b"
+  },
+  {
+    "url": "https://gshm.org/pdf/collections-mgt-policy.pdf",
+    "path": "pdf/collections-mgt-policy.pdf",
+    "bytes": 692276,
+    "sha256": "ac4b0fa00d2dc79343cb07402dcb4f2413ed4c55548becd72d1b4592c2106d1f"
+  },
+  {
+    "url": "https://gshm.org/pdf/reproduction-policy.pdf",
+    "path": "pdf/reproduction-policy.pdf",
+    "bytes": 462409,
+    "sha256": "20102d838d5fc8030d02251b8e524896ca04359f7435b4fa7f416518bc933a1e"
+  }
+]

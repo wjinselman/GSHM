@@ -1,0 +1,346 @@
+{
+  "checkedAt": "2026-12-11T19:54:07.596Z",
+  "pages": [
+    {
+      "url": "https://gshm.org/",
+      "status": 200,
+      "type": "text/html",
+      "links": [
+        "/",
+        "/about/",
+        "/military-museum/",
+        "/genealogical-library/",
+        "/store/",
+        "/rent/",
+        "/membership/",
+        "/board/",
+        "/contribute/",
+        "/collections/",
+        "/education/",
+        "/santas-house/",
+        "/scavenger-hunt/",
+        "/contact/"
+      ]
+    },
+    {
+      "url": "https://gshm.org/robots.txt",
+      "status": 200,
+      "type": "text/plain",
+      "links": [],
+      "body": ""
+    },
+    {
+      "url": "https://gshm.org/sitemap.xml",
+      "status": 500,
+      "type": "text/html; charset=UTF-8",
+      "links": [],
+      "body": ""
+    },
+    {
+      "url": "https://gshm.org/about/",
+      "status": 200,
+      "type": "text/html",
+      "links": [
+        "/",
+        "/about/",
+        "/military-museum/",
+        "/genealogical-library",
+        "/store/",
+        "/rent/",
+        "/membership/",
+        "/board/",
+        "/contribute/",
+        "/collections/",
+        "/education/",
+        "/santas-house/",
+        "/scavenger-hunt/",
+        "/contact/",
+        "/genealogical-library/"
+      ]
+    },
+    {
+      "url": "https://gshm.org/military-museum/",
+      "status": 200,
+      "type": "text/html",
+      "links": [
+        "/",
+        "/military-museum/",
+        "/about/",
+        "/genealogical-library",
+        "/store/",
+        "/rent/",
+        "/membership/",
+        "/board/",
+        "/contribute/",
+        "/collections/",
+        "/education/",
+        "/santas-house/",
+        "/scavenger-hunt/",
+        "/contact/"
+      ]
+    },
+    {
+      "url": "https://gshm.org/genealogical-library/",
+      "status": 200,
+      "type": "text/html",
+      "links": [
+        "/",
+        "/genealogical-library/",
+        "/about/",
+        "/military-museum/",
+        "/store/",
+        "/rent/",
+        "/membership/",
+        "/board/",
+        "/contribute/",
+        "/collections/",
+        "/education/",
+        "/santas-house/",
+        "/scavenger-hunt/",
+        "/contact/"
+      ]
+    },
+    {
+      "url": "https://gshm.org/store/",
+      "status": 200,
+      "type": "text/html",
+      "links": [
+        "/",
+        "/store/",
+        "/about/",
+        "/military-museum/",
+        "/genealogical-library",
+        "/rent/",
+        "/membership/",
+        "/contribute/",
+        "/collections/",
+        "/education/",
+        "/santas-house/",
+        "/scavenger-hunt/",
+        "/contact/"
+      ]
+    },
+    {
+      "url": "https://gshm.org/rent/",
+      "status": 200,
+      "type": "text/html",
+      "links": [
+        "/",
+        "/rent/",
+        "/about/",
+        "/military-museum/",
+        "/genealogical-library",
+        "/store/",
+        "/membership/",
+        "/board/",
+        "/contribute/",
+        "/collections/",
+        "/education/",
+        "/santas-house/",
+        "/scavenger-hunt/",
+        "/contact/",
+        "/pdf/rental-brochure.pdf",
+        "/pdf/rental-guidelines.pdf"
+      ]
+    },
+    {
+      "url": "https://gshm.org/membership/",
+      "status": 200,
+      "type": "text/html",
+      "links": [
+        "/",
+        "/membership/",
+        "/about/",
+        "/military-museum/",
+        "/genealogical-library",
+        "/store/",
+        "/rent/",
+        "/board/",
+        "/contribute/",
+        "/collections/",
+        "/education/",
+        "/santas-house/",
+        "/scavenger-hunt/",
+        "/contact/",
+        "/pdf/membership-form.pdf"
+      ]
+    },
+    {
+      "url": "https://gshm.org/board/",
+      "status": 200,
+      "type": "text/html",
+      "links": [
+        "/",
+        "/board/",
+        "/about/",
+        "/military-museum/",
+        "/genealogical-library",
+        "/store/",
+        "/rent/",
+        "/membership/",
+        "/contribute/",
+        "/collections/",
+        "/education/",
+        "/santas-house/",
+        "/scavenger-hunt/",
+        "/contact/"
+      ]
+    },
+    {
+      "url": "https://gshm.org/contribute/",
+      "status": 200,
+      "type": "text/html",
+      "links": [
+        "/",
+        "/contribute/",
+        "/about/",
+        "/military-museum/",
+        "/genealogical-library",
+        "/store/",
+        "/rent/",
+        "/membership/",
+        "/board/",
+        "/collections/",
+        "/education/",
+        "/santas-house/",
+        "/scavenger-hunt/",
+        "/contact/"
+      ]
+    },
+    {
+      "url": "https://gshm.org/collections/",
+      "status": 200,
+      "type": "text/html",
+      "links": [
+        "/",
+        "/collections/",
+        "/about/",
+        "/military-museum/",
+        "/genealogical-library",
+        "/store/",
+        "/rent/",
+        "/membership/",
+        "/board/",
+        "/contribute/",
+        "/education/",
+        "/santas-house/",
+        "/scavenger-hunt/",
+        "/contact/",
+        "/pdf/collections-mgt-policy.pdf",
+        "/pdf/reproduction-policy.pdf"
+      ]
+    },
+    {
+      "url": "https://gshm.org/education/",
+      "status": 200,
+      "type": "text/html",
+      "links": [
+        "/",
+        "/education/",
+        "/about/",
+        "/military-museum/",
+        "/genealogical-library",
+        "/store/",
+        "/rent/",
+        "/membership/",
+        "/board/",
+        "/contribute/",
+        "/collections/",
+        "/santas-house/",
+        "/scavenger-hunt/",
+        "/contact/"
+      ]
+    },
+    {
+      "url": "https://gshm.org/santas-house/",
+      "status": 200,
+      "type": "text/html",
+      "links": [
+        "/",
+        "/santas-house/",
+        "/about/",
+        "/military-museum/",
+        "/genealogical-library",
+        "/store/",
+        "/rent/",
+        "/membership/",
+        "/board/",
+        "/contribute/",
+        "/collections/",
+        "/education/",
+        "/scavenger-hunt/",
+        "/contact/"
+      ]
+    },
+    {
+      "url": "https://gshm.org/scavenger-hunt/",
+      "status": 200,
+      "type": "text/html",
+      "links": [
+        "/",
+        "/scavenger-hunt/",
+        "/about/",
+        "/military-museum/",
+        "/genealogical-library",
+        "/store/",
+        "/rent/",
+        "/membership/",
+        "/board/",
+        "/contribute/",
+        "/collections/",
+        "/education/",
+        "/santas-house/",
+        "/contact/"
+      ]
+    },
+    {
+      "url": "https://gshm.org/contact/",
+      "status": 200,
+      "type": "text/html",
+      "links": [
+        "/",
+        "/contact/",
+        "/about/",
+        "/military-museum/",
+        "/genealogical-library",
+        "/store/",
+        "/rent/",
+        "/membership/",
+        "/board/",
+        "/contribute/",
+        "/collections/",
+        "/education/",
+        "/santas-house/",
+        "/scavenger-hunt/"
+      ]
+    },
+    {
+      "url": "https://gshm.org/genealogical-library",
+      "status": 200,
+      "type": "text/html",
+      "links": [
+        "/",
+        "/genealogical-library",
+        "/about/",
+        "/military-museum/",
+        "/store/",
+        "/rent/",
+        "/membership/",
+        "/board/",
+        "/contribute/",
+        "/collections/",
+        "/education/",
+        "/santas-house/",
+        "/scavenger-hunt/",
+        "/contact/"
+      ]
+    }
+  ],
+  "documents": [
+    "https://gshm.org/pdf/rental-brochure.pdf",
+    "https://gshm.org/pdf/rental-guidelines.pdf",
+    "https://gshm.org/pdf/membership-form.pdf",
+    "https://gshm.org/pdf/collections-mgt-policy.pdf",
+    "https://gshm.org/pdf/reproduction-policy.pdf"
+  ]
+}

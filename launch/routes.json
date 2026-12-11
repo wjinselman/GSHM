@@ -1,0 +1,67 @@
+[
+  {
+    "from": "/about/",
+    "to": "/about.html",
+    "status": 301
+  },
+  {
+    "from": "/military-museum/",
+    "to": "/military-museum.html",
+    "status": 301
+  },
+  {
+    "from": "/genealogical-library/",
+    "to": "/genealogical-library.html",
+    "status": 301
+  },
+  {
+    "from": "/store/",
+    "to": "/store.html",
+    "status": 301
+  },
+  {
+    "from": "/rent/",
+    "to": "/rent.html",
+    "status": 301
+  },
+  {
+    "from": "/membership/",
+    "to": "/membership.html",
+    "status": 301
+  },
+  {
+    "from": "/contribute/",
+    "to": "/contribute.html",
+    "status": 301
+  },
+  {
+    "from": "/education/",
+    "to": "/education.html",
+    "status": 301
+  },
+  {
+    "from": "/santas-house/",
+    "to": "/santas-house.html",
+    "status": 301
+  },
+  {
+    "from": "/scavenger-hunt/",
+    "to": "/scavenger-hunt.html",
+    "status": 301
+  },
+  {
+    "from": "/contact/",
+    "to": "/contact.html",
+    "status": 301
+  },
+  {
+    "from": "/collections/",
+    "to": "/explore.html",
+    "status": 301
+  },
+  {
+    "from": "/board/",
+    "status": 410,
+    "reason": "The unconfirmed board roster is retired; there is no replacement roster page."
+  }
+]

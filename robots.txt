@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+# Preview pages carry noindex; crawling remains allowed to read it.

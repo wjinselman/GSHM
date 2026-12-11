@@ -69,3 +69,12 @@ At domain cutover, deploy these generated files to gshm.org, complete the existi
 indexing/domain launch checklist, then allow analytics in an ordinary browser and
 verify page_view and session_start in GA4 Realtime. The current GitHub preview
 cannot establish production data collection. No Clarity tag is included.
+
+## Production launch
+
+Run `npm run build:production` to generate the deployment-only `dist/` folder.
+The default build remains a noindex review preview. Run `npm run test:launch`
+for canonical/sitemap, redirect-map, preserved-PDF and package checks.
+See [launch/LAUNCH.md](launch/LAUNCH.md) for hosting, Search Console, backup,
+cutover and live verification steps. Production files must not replace the
+GitHub preview files in the repository root.
