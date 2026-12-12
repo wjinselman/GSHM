@@ -9,7 +9,7 @@ const root=path.join(__dirname,'..');
   await context.addInitScript(s=>{
    Object.defineProperty(navigator,'webdriver',{get:()=>s==='automated'});
    if(s==='privacy')Object.defineProperty(navigator,'globalPrivacyControl',{get:()=>true});
-   if(!sessionStorage.getItem('test-seeded')&&['accepted','declined','privacy','automated'].includes(s))localStorage.setItem('gshm-analytics-consent-v1',s==='declined'?'declined':'accepted');
+   if(!sessionStorage.getItem('test-seeded')&&['accepted','declined','privacy','automated'].includes(s))localStorage.setItem('gshm-analytics-consent-v2',s==='declined'?'declined':'accepted');
    sessionStorage.setItem('test-seeded','1');
    if(s==='storage-blocked')Storage.prototype.setItem=function(){throw Error('Storage disabled');};
   },scenario);
@@ -25,6 +25,7 @@ const root=path.join(__dirname,'..');
     const type={'.html':'text/html','.js':'application/javascript','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.avif':'image/avif'}[path.extname(file)];
     return route.fulfill({path:file,contentType:type});
    }
+   if(u.hostname.endsWith('.clarity.ms'))return route.fulfill({status:204});
    return route.continue();
   });
   const page=await context.newPage(); page.on('pageerror',e=>errors.push(e.message));
@@ -40,7 +41,7 @@ const root=path.join(__dirname,'..');
    assert(requests.some(r=>r.event==='page_view'&&r.id==='G-6W8BS0Z6Q8'&&r.consent==='G101'),'granted page view');
    assert(requests.every(r=>!r.location?.includes('?')),'query omitted');
    await panel.evaluate(el=>el.open=true);
-   const axe=await new AxeBuilder({page}).include('#analytics-privacy').analyze();
+   const axe=await new AxeBuilder({page}).include('.analytics-consent').analyze();
    assert.deepEqual(axe.violations.map(x=>x.id),[],'accessible consent');
    const before=requests.length;
    await page.getByRole('button',{name:'Decline analytics',exact:true}).click();

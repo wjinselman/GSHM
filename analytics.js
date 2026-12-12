@@ -1,12 +1,28 @@
-/* GA4 for the public museum domain. Preview and automated visits stay excluded. */
+/* GA4 and Microsoft Clarity for the public museum domain. Preview and automated visits stay excluded. */
 (() => {
   'use strict';
   const id = 'G-6W8BS0Z6Q8';
-  const key = 'gshm-analytics-consent-v1';
+  const key = 'gshm-analytics-consent-v2';
+  const previousKey = 'gshm-analytics-consent-v1';
+  let clarityLoaded = false;
+  function startClarity() {
+    if (blocked || choice !== 'accepted' || clarityLoaded || location.search || location.hash ||
+        /[?#]/.test(document.referrer) || !document.querySelector('[data-clarity-notice]')) return;
+    try { if (localStorage.getItem(key) !== 'accepted') return; } catch (_) { return; }
+    clarityLoaded = true;
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    window.clarity('consentv2', {ad_Storage:'denied', analytics_Storage:'granted'});
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.referrerPolicy = 'no-referrer';
+    tag.src = 'https://www.clarity.ms/tag/zryrsqrds0';
+    document.head.appendChild(tag);
+  }
   const production = ['gshm.org', 'www.gshm.org'].includes(location.hostname);
   const blocked = !production || navigator.webdriver === true || navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1';
   let choice = null;
-  try { choice = localStorage.getItem(key); } catch (_) {}
+  try { choice = localStorage.getItem(key);
+    if (!choice && localStorage.getItem(previousKey) === 'declined') choice = 'declined'; } catch (_) {}
   let started = false;
   const panel = document.getElementById('analytics-privacy');
   const status = document.getElementById('analytics-status');
@@ -15,7 +31,7 @@
   panel.before(controls);
   const label = document.createElement('span');
   label.className = 'analytics-label';
-  label.textContent = 'Optional analytics';
+  label.textContent = 'Analytics & session replay';
   controls.append(label);
   const buttons = [...panel.querySelectorAll('[data-analytics-choice]')];
   buttons.forEach(button => {
@@ -33,6 +49,7 @@
   const consent = value => ({analytics_storage:value, ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
   function start() {
     if (blocked || choice !== 'accepted' || started) return;
+    startClarity();
     started = true;
     window['ga-disable-' + id] = false;
     window.dataLayer = window.dataLayer || [];
@@ -60,7 +77,7 @@
   function clearCookies() {
     for (const part of document.cookie.split(';')) {
       const name = part.split('=')[0].trim();
-      if (!/^_ga($|_)/.test(name)) continue;
+      if (!/^(_ga($|_)|_clck$|_clsk$)/.test(name)) continue;
       for (const domain of ['', location.hostname, 'gshm.org']) {
         document.cookie = name + '=; Max-Age=0; Path=/; SameSite=Lax' + (domain ? '; Domain=' + domain : '');
       }
@@ -80,9 +97,10 @@
       }
       else {
         window['ga-disable-' + id] = true;
+        if (clarityLoaded) window.clarity('consentv2', {ad_Storage:'denied', analytics_Storage:'denied'});
         clearCookies();
         // Unload the Google tag after revocation; do not send further pings.
-        if (started && saved) { location.reload(); return; }
+        if (started && (saved || clarityLoaded)) { location.reload(); return; }
       }
       render();
       if (!saved) status.textContent += ' Your browser could not save this choice; it applies to this page only.';
