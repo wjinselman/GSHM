@@ -6,12 +6,12 @@
   const previousKey = 'gshm-analytics-consent-v1';
   let clarityLoaded = false;
   function startClarity() {
-    if (blocked || choice !== 'accepted' || clarityLoaded || location.search || location.hash ||
+    if (blocked || (choice !== 'accepted' && !limited()) || clarityLoaded || location.search || location.hash ||
         /[?#]/.test(document.referrer) || !document.querySelector('[data-clarity-notice]')) return;
-    try { if (localStorage.getItem(key) !== 'accepted') return; } catch (_) { return; }
+    try { if (choice === 'accepted' && localStorage.getItem(key) !== 'accepted') return; } catch (_) { return; }
     clarityLoaded = true;
     window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
-    window.clarity('consentv2', {ad_Storage:'denied', analytics_Storage:'granted'});
+    window.clarity('consentv2', {ad_Storage:'denied', analytics_Storage:choice === 'accepted' ? 'granted' : 'denied'});
     const tag = document.createElement('script');
     tag.async = true;
     tag.referrerPolicy = 'no-referrer';
@@ -23,6 +23,17 @@
   let choice = null;
   try { choice = localStorage.getItem(key);
     if (!choice && localStorage.getItem(previousKey) === 'declined') choice = 'declined'; } catch (_) {}
+  // Old cached pages still describe opt-in only. Never start limited mode on them.
+  let storageAvailable = false;
+  try {
+    const check = key + '-check';
+    localStorage.setItem(check, '1');
+    storageAvailable = localStorage.getItem(check) === '1';
+    localStorage.removeItem(check);
+  } catch (_) {}
+  const limited = () => !blocked && choice === null && storageAvailable &&
+    !!document.querySelector('[data-limited-notice]') && !location.search && !location.hash &&
+    !/[?#]/.test(document.referrer) && !!document.querySelector('link[rel="canonical"]');
   let started = false;
   const panel = document.getElementById('analytics-privacy');
   const status = document.getElementById('analytics-status');
@@ -31,12 +42,13 @@
   panel.before(controls);
   const label = document.createElement('span');
   label.className = 'analytics-label';
-  label.textContent = 'Analytics & session replay';
+  label.textContent = limited() ? 'Cookieless analytics on' : 'Analytics & session replay';
   controls.append(label);
   const buttons = [...panel.querySelectorAll('[data-analytics-choice]')];
   buttons.forEach(button => {
     button.setAttribute('aria-label', button.textContent);
-    button.textContent = button.dataset.analyticsChoice === 'accepted' ? 'Allow' : 'Decline';
+    button.textContent = button.dataset.analyticsChoice === 'accepted' ? 'Allow cookies' : 'Decline';
+    button.setAttribute('aria-label', button.dataset.analyticsChoice === 'accepted' ? 'Allow cookies for analytics and session replay' : 'Decline analytics');
     controls.append(button);
   });
   controls.append(panel);
@@ -48,29 +60,38 @@
   panel.addEventListener('toggle', compact);
   const consent = value => ({analytics_storage:value, ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
   function start() {
-    if (blocked || choice !== 'accepted' || started) return;
+    if (blocked || (choice !== 'accepted' && !limited())) return;
+    if (started) {
+      if (choice === 'accepted') {
+        window.gtag('consent', 'update', consent('granted'));
+        if (clarityLoaded) window.clarity('consentv2', {ad_Storage:'denied', analytics_Storage:'granted'});
+        else startClarity();
+      }
+      return;
+    }
     startClarity();
     started = true;
     window['ga-disable-' + id] = false;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('consent', 'default', consent('denied'));
-    window.gtag('consent', 'update', consent('granted'));
+    if (choice === 'accepted') window.gtag('consent', 'update', consent('granted'));
     window.gtag('set', {
       page_location: location.origin + location.pathname,
-      page_referrer: document.referrer.split('?')[0].split('#')[0],
+      page_referrer: choice === 'accepted' ? document.referrer.split('?')[0].split('#')[0] : '',
       allow_google_signals: false,
       allow_ad_personalization_signals: false
     });
     window.gtag('js', new Date());
     window.gtag('config', id, {
       page_location: location.origin + location.pathname,
-      page_referrer: document.referrer.split('?')[0].split('#')[0],
+      page_referrer: choice === 'accepted' ? document.referrer.split('?')[0].split('#')[0] : '',
       allow_google_signals: false,
       allow_ad_personalization_signals: false
     });
     const script = document.createElement('script');
     script.async = true;
+    script.referrerPolicy = 'no-referrer';
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
     document.head.appendChild(script);
   }
@@ -84,7 +105,8 @@
     }
   }
   function render() {
-    status.textContent = !production ? 'Analytics is off on this preview.' : blocked ? 'Analytics is off because of your browser privacy or automation settings.' : choice === 'accepted' ? 'Analytics is allowed. You can change your choice here.' : choice === 'declined' ? 'Analytics is off.' : 'Optional analytics is off until you choose Allow analytics.';
+    label.textContent = limited() ? 'Cookieless analytics on' : 'Analytics & session replay';
+    status.textContent = !production ? 'Analytics is off on this preview.' : blocked ? 'Analytics is off because of your browser privacy or automation settings.' : choice === 'accepted' ? 'Analytics is allowed. You can change your choice here.' : choice === 'declined' ? 'Analytics is off.' : limited() ? 'Limited analytics is on without cookies. Decline turns off analytics on this site.' : 'Optional analytics is off on this page.';
   }
   buttons.forEach(button => {
     button.addEventListener('click', () => {
@@ -100,7 +122,7 @@
         if (clarityLoaded) window.clarity('consentv2', {ad_Storage:'denied', analytics_Storage:'denied'});
         clearCookies();
         // Unload the Google tag after revocation; do not send further pings.
-        if (started && (saved || clarityLoaded)) { location.reload(); return; }
+        if (started && saved) { location.reload(); return; }
       }
       render();
       if (!saved) status.textContent += ' Your browser could not save this choice; it applies to this page only.';
@@ -108,6 +130,9 @@
       compact();
       if (saved) panel.querySelector('summary').focus();
     });
+  });
+  window.addEventListener('storage', e => {
+    if (e.key === key || e.key === previousKey || e.key === null) location.reload();
   });
   if (blocked || choice !== 'accepted') clearCookies();
   panel.open = false;
