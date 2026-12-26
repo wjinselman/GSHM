@@ -12,6 +12,9 @@
     clarityLoaded = true;
     window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
     window.clarity('consentv2', {ad_Storage:'denied', analytics_Storage:choice === 'accepted' ? 'granted' : 'denied'});
+    // Cookieless page loads cannot be counted as distinct people.
+    // Label the initial mode without persisting or linking visitor identifiers.
+    window.clarity('set', 'measurement_at_load', choice === 'accepted' ? 'opted_in' : 'cookieless');
     const tag = document.createElement('script');
     tag.async = true;
     tag.referrerPolicy = 'no-referrer';
@@ -84,6 +87,7 @@
     });
     window.gtag('js', new Date());
     window.gtag('config', id, {
+      measurement_at_load: choice === 'accepted' ? 'opted_in' : 'cookieless',
       page_location: location.origin + location.pathname,
       page_referrer: choice === 'accepted' ? document.referrer.split('?')[0].split('#')[0] : '',
       allow_google_signals: false,
